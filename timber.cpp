@@ -190,16 +190,16 @@ while(window.isOpen()){
 	paused=false;
 	spriteRIP.setPosition(820,2000);
 	spritePlayer.setPosition(820,550);
-	acceptInput=true;
+	acceptInput=false;
 	}
 	
-	if(acceptInput){
+	if(!acceptInput){
 	if(Keyboard::isKeyPressed(Keyboard::Right)){
 	PlayerSide=side::RIGHT;
 	scoreint++;
 	timeremaining+=(2/scoreint)+0.15;
 	spriteAxe.setPosition(AXE_POSITION_RIGHT,spriteAxe.getPosition().y);
-	spritePlayer.setPosition(1200,720);
+	spritePlayer.setPosition(820,550);
 	updateBranches(scoreint);
 	spriteLog.setPosition(810,720);
 	logSpeedx=-5000;
@@ -212,7 +212,7 @@ while(window.isOpen()){
 	scoreint++;
 	timeremaining+=(2/scoreint)+0.15;
 	spriteAxe.setPosition(AXE_POSITION_LEFT,spriteAxe.getPosition().y);
-	spritePlayer.setPosition(580,720);
+	spritePlayer.setPosition(580,550);
 	updateBranches(scoreint);
 	spriteLog.setPosition(810,720);
 	logSpeedx=5000;
@@ -227,7 +227,7 @@ while(window.isOpen()){
 	std::stringstream ss;
 	ss<<"SCORE:"<<scoreint;
 	score.setString(ss.str());
-	
+      
 	updateBranches(1);
         updateBranches(2);
         updateBranches(3);
@@ -325,9 +325,7 @@ while(window.isOpen()){
 	spriteAxe.setPosition(2000,spriteAxe.getPosition().y);
 	}
 	}
-        
-        
-        
+          
 window.clear(Color::Cyan);
 window.draw(spriteBackground);
 window.draw(spc1);
